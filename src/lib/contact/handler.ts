@@ -178,6 +178,6 @@ function reply(
   const text = outcome === 'ok' ? copy.ok : outcome === 'rate_limited' ? copy.rate_limited : copy.error;
   const page = `<!doctype html><html lang="${locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>braendle.tech</title>`
     + `<body style="font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1.25rem;line-height:1.6">`
-    + `<p>${text}</p><p><a href="${locale === 'en' ? '/en/' : '/'}#contact">${copy.back}</a></p></body></html>`;
+    + `<p>${text}</p><p><a href="/${locale === 'en' ? 'en' : 'de'}/#contact">${copy.back}</a></p></body></html>`;
   return new Response(page, { status, headers: { 'content-type': 'text/html; charset=utf-8', ...common } });
 }

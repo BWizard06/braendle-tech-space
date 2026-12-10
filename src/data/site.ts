@@ -31,11 +31,11 @@ export const anchors = {
   hallo: 'start', kopf: 'about', antrieb: 'interests', werkzeug: 'tech', projekte: 'projects', weg: 'background', kontakt: 'contact',
 } as const;
 export const paths = {
-  home: (l: Lang) => (l === 'de' ? '/' : '/en/'),
-  overview: (l: Lang) => (l === 'de' ? '/overview/' : '/en/overview/'),
-  contact: (l: Lang) => `${l === 'de' ? '/' : '/en/'}#${anchors.kontakt}`,
-  projects: (l: Lang) => `${l === 'de' ? '/' : '/en/'}#${anchors.projekte}`,
-  project: (l: Lang, slug: string) => (l === 'de' ? `/projects/${slug}/` : `/en/projects/${slug}/`),
+  home: (l: Lang) => `/${l}/`,
+  overview: (l: Lang) => `/${l}/overview/`,
+  contact: (l: Lang) => `/${l}/#${anchors.kontakt}`,
+  projects: (l: Lang) => `/${l}/#${anchors.projekte}`,
+  project: (l: Lang, slug: string) => `/${l}/projects/${slug}/`,
 };
 
 export const ui = {

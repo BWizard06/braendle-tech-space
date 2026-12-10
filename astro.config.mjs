@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://braendle.tech',
   trailingSlash: 'always',
-  integrations: [sitemap({ i18n: { defaultLocale: 'de', locales: { de: 'de-CH', en: 'en' } } })],
+  integrations: [sitemap({ filter: (page) => new URL(page).pathname !== '/', i18n: { defaultLocale: 'de', locales: { de: 'de-CH', en: 'en' } } })],
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   build: { inlineStylesheets: 'auto' },
 });

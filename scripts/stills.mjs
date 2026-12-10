@@ -13,7 +13,7 @@ const page = await (await b.newContext({ viewport: { width: 1000, height: 1000 }
 const sizes = {};
 for (const name of names) {
   await page.setViewportSize({ width: 1000, height: 1000 });
-  await page.goto(`${BASE}/?still=${name}`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/de/?still=${name}`, { waitUntil: 'load' });
   await page.waitForFunction(() => document.documentElement.dataset.aspect && window.stillReady, null, { timeout: 30000 });
   const a = Math.min(2.2, Math.max(0.45, Number(await page.evaluate(() => document.documentElement.dataset.aspect))));
   const w = Math.round(700 * Math.sqrt(a)), h = Math.round(700 / Math.sqrt(a));

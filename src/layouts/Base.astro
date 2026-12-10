@@ -88,7 +88,7 @@ const jsonLd = {
         // swarm loads late or not at all.
         var c = document.documentElement.classList, p = location.pathname;
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-        var first = !location.hash && (p === '/' || p === '/en/') && !/[?&]still=/.test(location.search);
+        var first = !location.hash && (p === '/de/' || p === '/en/') && !/[?&]still=/.test(location.search);
         // Skip the intro on reload once the visitor has entered.
         if (nav && nav.type === 'reload') { try { if (sessionStorage.getItem('entered')) first = false; } catch (e) {} }
         // Start screen: once per tab session, on the home page. Automated browsers skip it

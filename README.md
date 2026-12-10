@@ -4,7 +4,7 @@ Portfolio of Ben Brändle, fullstack developer in Zürich.
 
 A single swarm of about 130,000 particles walks beside the text and turns into whatever the
 chapter is about: a face, a brain, a katana, a neural net, a galaxy, a black hole. Between
-chapters it dissolves and flies on. German by default, English under `/en/`.
+chapters it dissolves and flies on. German under `/de/`, English under `/en/`.
 
 ## Stack
 

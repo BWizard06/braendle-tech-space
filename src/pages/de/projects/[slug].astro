@@ -1,6 +1,6 @@
 ---
-import Case from '../../views/Case.astro';
-import { projects } from '../../data/site';
+import Case from '../../../views/Case.astro';
+import { projects } from '../../../data/site';
 export function getStaticPaths() { return projects.map((project) => ({ params: { slug: project.slug }, props: { project } })); }
 const { project } = Astro.props;
 ---

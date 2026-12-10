@@ -14,7 +14,7 @@ import { workImage } from '../data/images';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const other = lang === 'de' ? '/en/' : '/';
+const other = lang === 'de' ? '/en/' : '/de/';
 const s = story;
 const proj = (slug: string) => projects.find((p) => p.slug === slug)!;
 const [claim, ...claimRest] = t(s.werkzeug.claim, lang).split('. ');

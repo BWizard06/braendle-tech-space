@@ -11,7 +11,7 @@ const state = () => page.evaluate(() => ({ path: location.pathname + location.ha
 const fails = [];
 const expect = (name, ok, got) => { console.log(ok ? 'ok  ' : 'FAIL', name, JSON.stringify(got)); if (!ok) fails.push(name); };
 
-await page.goto(base + '/', { waitUntil: 'load' });
+await page.goto(base + '/de/', { waitUntil: 'load' });
 await page.waitForTimeout(2500);
 
 // 1. Follow an in-page link first (it must not wipe the history state), then open a project.

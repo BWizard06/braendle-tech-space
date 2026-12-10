@@ -7,7 +7,7 @@ import { dim, still } from '../data/stills';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<Base lang={lang} title="404" description={t(notFound.lead, lang)} alternate={lang === 'de' ? '/en/' : '/'} noindex>
+<Base lang={lang} title="404" description={t(notFound.lead, lang)} alternate={lang === 'de' ? '/en/' : '/de/'} noindex>
   <section class="lost" data-figure-page="blackhole" data-stage>
     <div class="lost__text">
       <p class="lost__no num" data-in style="--i:0">404</p>

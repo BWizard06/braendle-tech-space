@@ -520,8 +520,11 @@ export function setupMotion() {
         let ok = false;
         try {
           const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-          ok = res.ok;
-          if (res.ok) {
+          // Only the endpoint's own answer counts: a 200 from anything else (a misrouted request,
+          // a placeholder worker) must not read as sent.
+          const data = res.headers.get('content-type')?.includes('json') ? await res.json().catch(() => null) : null;
+          ok = res.ok && data?.ok === true;
+          if (ok) {
             say('success', 'ok');
             // Copy the text before reset so the letters can animate into the hole.
             const hole = rm ? null : companion.holeAt();
