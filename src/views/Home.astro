@@ -1,0 +1,223 @@
+---
+// Home page: seven chapters, each with a text block and a figure slot ([data-slot]). The swarm
+// positions itself from the slot; the slot's still image is the fallback without the swarm.
+import Base from '../layouts/Base.astro';
+import Lk from '../components/Lk.astro';
+import Foot from '../components/Foot.astro';
+import { anchors, home, projects, site, t, toolItem, tools, ui, paths, type Lang } from '../data/site';
+import { story } from '../data/story';
+import { flock } from '../lib/flock';
+import { dim, still } from '../data/stills';
+import Sharp from '../components/Sharp.astro';
+import { getImage } from 'astro:assets';
+import { workImage } from '../data/images';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other = lang === 'de' ? '/en/' : '/';
+const s = story;
+const proj = (slug: string) => projects.find((p) => p.slug === slug)!;
+const [claim, ...claimRest] = t(s.werkzeug.claim, lang).split('. ');
+const see = (title: string) => (lang === 'de' ? `${title} ${t(home.see, lang)}` : `${t(home.see, lang)} ${title}`);
+// Oldest first.
+const stages = [...s.weg.stages].reverse();
+const intGroups = [
+  { label: s.antrieb.built, items: s.antrieb.items.filter((it) => it.project) },
+  { label: s.antrieb.open, items: s.antrieb.items.filter((it) => !it.project) },
+];
+const groups = s.werkzeug.groups.map((g) => ({ ...g, ...tools.find((x) => x.key === g.key)! }));
+// Drops a trailing " <kind>." from a row's line, since the row's label already shows the kind.
+const rowLine = (line: string, kind: string) => (line.endsWith(` ${kind}.`) ? line.slice(0, -(kind.length + 2)) : line);
+// Per-row thumbnails for phones, where the figure above the list is out of view.
+const rowPic: Record<string, string> = {};
+for (const it of s.projekte.items) { const p = proj(it.slug); const m = p.cover ? workImage(p.cover) : undefined; if (m) rowPic[it.slug] = (await getImage({ src: m, width: 720, format: 'webp', quality: 68 })).src; }
+const faceAlt = lang === 'de' ? 'Bens Gesicht, aus Lichtkörnern gezeichnet' : 'Ben’s face, drawn in grains of light';
+---
+<Base lang={lang} alternate={other}>
+  <div data-home>
+    <section class="ch ch--r hallo is-here" id={anchors.hallo} data-ch="0" aria-labelledby="hallo-h">
+      <div class="ch__text">
+        <p class="hallo__hi voice" data-in style="--i:0" data-greet data-morning={t(ui.greet.morning, lang)} data-evening={t(ui.greet.evening, lang)}>{t(s.hallo.greeting, lang)}</p>
+        <h1 class="hallo__name" id="hallo-h" data-name><span data-in style="--i:1">Ben</span> <span data-in style="--i:2">Brändle</span></h1>
+        <p class="hallo__role" data-in style="--i:4">{t(s.hallo.role, lang)}</p>
+        <p class="hallo__lead" data-in style="--i:5">{t(s.hallo.lead, lang)}</p>
+        <p class="hallo__go" data-in style="--i:6">
+          <a class="btn" href={`#${anchors.projekte}`} aria-label={t(s.hallo.toProjects, lang)}><span class="btn__t" set:html={flock(t(s.hallo.toProjects, lang))} /></a>
+          <Lk big href={`#${anchors.kontakt}`} label={t(s.hallo.toContact, lang)} />
+        </p>
+      </div>
+      <div class="ch__fig" data-slot data-figures="face">
+        <img class="still" src={still('face')} srcset={`/stills/face-s.webp ${Math.round(dim('face').width / 2)}w, ${still('face')} ${dim('face').width}w`} sizes="(max-width: 899px) 130px, 30vw" alt={faceAlt} {...dim('face')} decoding="async" fetchpriority="high" />
+        <button class="hi" type="button" data-wave><span>{t(s.hallo.wave, lang)}</span></button>
+      </div>
+      <p class="hallo__cue" aria-hidden="true" data-in style="--i:8"><span>{t(ui.scroll, lang)}</span></p>
+    </section>
+
+    <section class="ch ch--l kopf" id={anchors.kopf} data-ch="1" aria-labelledby="kopf-h">
+      <div class="ch__fig" data-slot data-figures="brain">
+        <img class="still" src={still('brain')} alt="" {...dim('brain')} loading="lazy" decoding="async" />
+      </div>
+      <div class="ch__text">
+        <h2 class="ch__title voice" id="kopf-h" data-in style="--i:0">{t(s.kopf.title, lang)}</h2>
+        <ul class="beats">
+          {s.kopf.beats.map((b, i) => <li class="beat" data-beat data-in style={`--i:${2 + i * 4}`}>{t(b, lang)}</li>)}
+        </ul>
+        <dl class="facts" data-in style="--i:13">
+          {s.kopf.facts.map((f) => (
+            <div>
+              <dt>{t(f.label, lang)}</dt>
+              <dd>{t(f.value, lang)}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="kopf__links" data-in style="--i:14"><Lk external href={site.linkedin} label="LinkedIn" /><Lk external href={site.github} label="GitHub" /></p>
+      </div>
+    </section>
+
+    <section class="ch ch--r antrieb" id={anchors.antrieb} data-ch="2" aria-labelledby="antrieb-h">
+      <div class="ch__text">
+        <h2 class="ch__title voice" id="antrieb-h" data-in style="--i:0">{t(s.antrieb.title, lang)}</h2>
+        <p class="ch__lead" data-in style="--i:1">{t(s.antrieb.lead, lang)}</p>
+        {/* Hovering an interest (or swiping to it on a phone) morphs the swarm into its figure;
+            interests that became a project link to it. */}
+        <div class="ints" data-ints data-swipe>
+          {intGroups.map((g, gi) => (
+            <div class="ints__group">
+              <p class="ints__label" data-in style={`--i:${2 + gi * 3}`}>{t(g.label, lang)}</p>
+              <ul class="ints__list">
+                {g.items.map((it, i) => {
+                  const k = gi * 3 + i;
+                  const Tag: any = it.project ? 'a' : 'button';
+                  const attrs = it.project ? { href: paths.project(lang, it.project) } : { type: 'button' };
+                  return (
+                    <li class="ints__item" data-in style={`--i:${2 + k}`}>
+                      <Tag class:list={['int', k === 0 && 'is-on']} {...attrs} data-int={k} data-fig={it.figure} data-group={t(g.label, lang)}>
+                        <img class="int__pic" src={still(it.figure)} alt="" {...dim(it.figure)} loading="lazy" decoding="async" />
+                        <span class="int__n">{t(it.name, lang)}</span>
+                        <span class="int__line">{t(it.line, lang)}</span>
+                        {it.project && <span class="int__go">{see(proj(it.project).title)}</span>}
+                      </Tag>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p class="swipe__dots" aria-hidden="true">{s.antrieb.items.map((_, i) => <i class:list={[i === 0 && 'is-on']}></i>)}</p>
+      </div>
+      <div class="ch__fig" data-slot data-figures="katana watch villa dumbbell desk chart">
+        <img class="still" src={still('katana')} alt="" {...dim('katana')} loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <section class="ch ch--l werkzeug" id={anchors.werkzeug} data-ch="3" aria-labelledby="werkzeug-h">
+      <div class="ch__fig" data-slot data-follow="1" data-figures="net window stack rack">
+        <img class="still" src={still('net')} alt="" {...dim('net')} loading="lazy" decoding="async" />
+      </div>
+      <div class="ch__text">
+        <h2 class="ch__title voice" id="werkzeug-h" data-in style="--i:0">{t(s.werkzeug.title, lang)}</h2>
+        <p class="werkzeug__claim" data-in style="--i:1"><strong>{claim}.</strong> {claimRest.join('. ')}</p>
+        <div class="picker" data-picker>
+          <div class="tabs" role="tablist" aria-labelledby="werkzeug-h">
+            {groups.map((g, i) => (
+              <button class="tab" type="button" role="tab" id={`wz-t-${g.key}`} aria-controls={`wz-p-${g.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-fig={g.figure} data-in style={`--i:${2 + i}`}>
+                <span class="tab__n">{t(g.name, lang)}</span>
+                <span class="tab__note">{t(g.note, lang)}</span>
+              </button>
+            ))}
+          </div>
+          <div class="panels" data-in style="--i:6">
+            {groups.map((g, i) => (
+              <div class:list={['panel', i === 0 && 'is-on']} role="tabpanel" id={`wz-p-${g.key}`} aria-labelledby={`wz-t-${g.key}`} data-name={t(g.name, lang)}>
+                <ul class="toolset">{g.items.map((x, k) => <li data-tool style={`--k:${k}`}>{toolItem(x, lang)}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch ch--r projekte" id={anchors.projekte} data-ch="4" aria-labelledby="projekte-h">
+      <div class="ch__text">
+        <h2 class="ch__title voice" id="projekte-h" data-in style="--i:0">{t(s.projekte.title, lang)}</h2>
+        <ol class="rows" data-swipe>
+          {s.projekte.items.map((it, i) => {
+            const p = proj(it.slug);
+            return (
+              <li data-in style={`--i:${2 + i}`}>
+                <a class:list={['prow', i === 0 && 'is-on']} href={paths.project(lang, it.slug)} data-proj={i} data-fig={it.figure}>
+                  <span class="prow__name">{p.title}</span>
+                  <span class="prow__kind">{t(p.kind, lang)}</span>
+                  <span class="prow__line">{rowLine(t(it.line, lang), t(p.kind, lang))}</span>
+                  {rowPic[it.slug] && <img class="prow__pic" src={rowPic[it.slug]} alt="" width="720" height="450" loading="lazy" decoding="async" />}
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+        <p class="swipe__dots" aria-hidden="true">{s.projekte.items.map((_, i) => <i class:list={[i === 0 && 'is-on']}></i>)}</p>
+      </div>
+      <div class="ch__fig" data-slot data-figures="eye shot-corelation shot-kati-schepis shot-ronin shot-lacuna shot-daytona face">
+        <Sharp figures={['shot-corelation', 'shot-kati-schepis', 'shot-ronin', 'shot-lacuna', 'shot-daytona']} />
+        <img class="still" src={still('eye')} alt="" {...dim('eye')} loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <section class="ch ch--l weg" id={anchors.weg} data-ch="5" aria-labelledby="weg-h">
+      <div class="ch__fig" data-slot data-figures="galaxy">
+        <img class="still" src={still('galaxy')} alt="" {...dim('galaxy')} loading="lazy" decoding="async" />
+      </div>
+      <div class="ch__text">
+        <h2 class="ch__title voice" id="weg-h" data-in style="--i:0">{t(s.weg.title, lang)}</h2>
+        <ol class="stations" data-in style="--i:1">
+          {stages.map((st) => (
+            <li class="station" data-station={st.anchor}>
+              <span class="station__when num">{st.when}</span>
+              <span class="station__what">{t(st.what, lang)}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="ch ch--r kontakt" id={anchors.kontakt} data-ch="6" aria-labelledby="kontakt-h">
+      <div class="ch__text">
+        <h2 class="ch__title voice" id="kontakt-h" data-in style="--i:0">{t(s.kontakt.title, lang)}</h2>
+        <p class="ch__lead" data-in style="--i:1">{t(s.kontakt.lead, lang)}</p>
+        <p class="kontakt__else" data-in style="--i:2"><span>{t(home.contact.elsewhere, lang)}</span>
+          <Lk external href={site.linkedin} label="LinkedIn" />
+          <Lk external href={site.github} label="GitHub" />
+        </p>
+        <form class="form" data-contact action="/api/contact" method="post" data-in style="--i:3"
+          data-sending={t(home.contact.form.sending, lang)} data-success={t(home.contact.form.success, lang)}
+          data-invalid={t(home.contact.form.invalid, lang)} data-limited={t(home.contact.form.limited, lang)} data-failed={t(home.contact.form.failed, lang)}>
+          <div class="form__row">
+            <label class="field"><span class="field__l">{t(home.contact.form.name, lang)}</span><input name="name" type="text" autocomplete="name" required maxlength="100" /></label>
+            <label class="field"><span class="field__l">{t(home.contact.form.email, lang)}</span><input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+          </div>
+          <label class="field field--area"><span class="field__l">{t(home.contact.form.message, lang)}</span><textarea name="message" rows="3" required minlength="10" maxlength="5000"></textarea></label>
+          <input type="hidden" name="locale" value={lang} />
+          <label class="form__trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          <div class="form__end">
+            <button class="btn btn--send" type="submit" aria-label={t(home.contact.form.submit, lang)}><span class="btn__t" set:html={flock(t(home.contact.form.submit, lang))} /></button>
+            <p class="form__privacy">{t(home.contact.form.privacy, lang)}</p>
+          </div>
+          <p class="form__status" data-status role="status" aria-live="polite"></p>
+        </form>
+        <p class="kontakt__cv" data-in style="--i:4"><Lk href={t(site.cv, lang)} label={t(s.kopf.cv, lang)} /></p>
+      </div>
+      <div class="ch__fig" data-slot data-figures="blackhole">
+        <img class="still" src={still('blackhole')} alt="" {...dim('blackhole')} loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    {/* Career path overlay on the galaxy, from the core (oldest) to the rim (today).
+        Positioned every frame by src/motion/companion.ts. */}
+    <div class="trail" aria-hidden="true" data-trail data-on="0">
+      <svg class="trail__svg" focusable="false"><path class="trail__path" data-trail-path pathLength="1" /><path class="trail__lead" data-trail-lead /></svg>
+      {stages.map((st) => <span class="mark" data-mark={st.anchor}><i></i><b class="num">{st.when}</b></span>)}
+    </div>
+  </div>
+  <Foot slot="footer" lang={lang} />
+</Base>

@@ -1,0 +1,20 @@
+---
+// Sharp project screenshots that fade in over the swarm once its grains have settled
+// (src/motion/companion.ts sets the src from data-src on first use).
+import { getImage } from 'astro:assets';
+import { workImage } from '../data/images';
+import { SHARP } from '../data/sharp';
+interface Props { figures: string[] }
+const { figures } = Astro.props;
+const list = await Promise.all(
+  figures.filter((f) => SHARP[f] && workImage(SHARP[f]!)).map(async (f) => {
+    const out = await getImage({ src: workImage(SHARP[f]!)!, width: 1040, format: 'webp', quality: 72 });
+    return { f, src: out.src };
+  }),
+);
+---
+{list.length > 0 && (
+  <div class="sharpbox" aria-hidden="true">
+    {list.map((x) => <img class="sharp" data-sharp={x.f} data-src={x.src} alt="" width="1040" height="650" decoding="async" />)}
+  </div>
+)}

@@ -1,0 +1,615 @@
+{
+  "version": 1,
+  "order": "scatter",
+  "figures": [
+    {
+      "name": "face",
+      "files": {
+        "32k": "face.32k.swm",
+        "131k": "face.131k.swm"
+      },
+      "kind": "image",
+      "order": "morton",
+      "source": "avatar.png (Ben's own picture); the head modelled by hand as a closed solid, small relief from Depth Anything V2 Small, hair and skin behind continued from the picture",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1.4,
+        "maxYaw": 1.2,
+        "maxPitch": 0.42,
+        "pulse": 0.25
+      },
+      "notes": "a whole head, closed all round: face from the picture, skull with hair, ears, neck (it thins out below). Looks along +z, upright, the origin lies in the middle of the skull. The back is closed but more thinly sampled than the face. aux rises from chin to hair."
+    },
+    {
+      "name": "hand-open",
+      "files": {
+        "32k": "hand-open.32k.swm",
+        "131k": "hand-open.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "param",
+      "source": "parametric hand, built in figures/figs/hand.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1,
+        "maxYaw": 0.7,
+        "maxPitch": 0.35,
+        "pulse": 0.2
+      },
+      "notes": "right hand, palm to the viewer, upright. pivot = wrist joint: turn around z there to wave. Shares its point order with hand-point and hand-press (the order is the Morton order of this pose). aux rises from the wrist to the fingertips.",
+      "pivot": [
+        -0.205,
+        -0.639,
+        -0.067
+      ]
+    },
+    {
+      "name": "hand-point",
+      "files": {
+        "32k": "hand-point.32k.swm",
+        "131k": "hand-point.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "param",
+      "source": "parametric hand, built in figures/figs/hand.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1,
+        "maxYaw": 0.5,
+        "maxPitch": 0.3,
+        "pulse": 0.2
+      },
+      "notes": "index finger pointing into the screen (−z) and rising 42° on screen, back of the hand up, seen a little from above. Same scale and centre as hand-press. pivot = wrist joint.",
+      "pivot": [
+        -0.084,
+        -0.32,
+        0.454
+      ]
+    },
+    {
+      "name": "hand-press",
+      "files": {
+        "32k": "hand-press.32k.swm",
+        "131k": "hand-press.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "param",
+      "source": "parametric hand, built in figures/figs/hand.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1,
+        "maxYaw": 0.5,
+        "maxPitch": 0.3,
+        "pulse": 0.2
+      },
+      "notes": "hand-point at the moment of a click: the whole hand 0.07 units further into the screen, the index finger pressed down and slightly bent. Morph hand-point → hand-press → hand-point for a click.",
+      "pivot": [
+        -0.071,
+        -0.272,
+        0.401
+      ]
+    },
+    {
+      "name": "brain",
+      "files": {
+        "32k": "brain.32k.swm",
+        "131k": "brain.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/brain.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 2.15,
+        "spin": 0.12,
+        "pulse": 0.8
+      },
+      "notes": "left side view by default: forehead towards −x, left hemisphere towards the viewer. Closed all round, may spin freely. aux is a slow field that changes along the folds, so a pulse runs through the convolutions like nerve activity; many small fronts at once."
+    },
+    {
+      "name": "katana",
+      "files": {
+        "32k": "katana.32k.swm",
+        "131k": "katana.131k.swm"
+      },
+      "kind": "model",
+      "order": "morton",
+      "source": "ronin-katana-v04.glb (Ben's own model, from the Ronin project), shown without its scabbard",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 0.8,
+        "maxYaw": 0.9,
+        "maxPitch": 0.4,
+        "spin": 0,
+        "pulse": 0.9
+      },
+      "notes": "diagonal, grip lower left, tip upper right and slightly away from the viewer. aux runs from the pommel (0) along the grip and the blade to the tip (1); a pulse reads as light running up the edge."
+    },
+    {
+      "name": "watch",
+      "files": {
+        "32k": "watch.32k.swm",
+        "131k": "watch.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/watch.mjs. An unbranded chronograph of its own design: no logo, no name, no numerals.",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1.35,
+        "maxYaw": 0.7,
+        "maxPitch": 0.5,
+        "spin": 0,
+        "pulse": 0.6
+      },
+      "notes": "dial towards the viewer, twelve at the top, closed case with a back. aux runs clockwise round the dial from twelve (0) back to twelve (1): a pulse sweeps like a second hand."
+    },
+    {
+      "name": "villa",
+      "files": {
+        "32k": "villa.32k.swm",
+        "131k": "villa.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/villa.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1.55,
+        "maxYaw": 0.5,
+        "maxPitch": 0.2,
+        "spin": 0,
+        "pulse": 0.4
+      },
+      "baked": {
+        "yaw": -0.5585,
+        "pitch": 0.2269
+      },
+      "notes": "stored turned 32° about y and then tipped 13° towards the viewer, so the front view is a three-quarter view from a little above and the pool is visible. To spin it level, undo the tip first (rotate −0.2269 about x). aux rises with height: ground 0, roof 1."
+    },
+    {
+      "name": "dumbbell",
+      "files": {
+        "32k": "dumbbell.32k.swm",
+        "131k": "dumbbell.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/dumbbell.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1.75,
+        "maxYaw": 0.42,
+        "maxPitch": 0.22,
+        "spin": 0,
+        "pulse": 0.16
+      },
+      "baked": {
+        "yaw": 0.5236,
+        "roll": 0.6632
+      },
+      "notes": "stored turned 30° about y (the left end comes forward) and then rolled 38° about z, so it lies on a diagonal: near end lower left with the stepped outer faces of its three plates, far end upper right with the inner face of its largest plate. The faces that point away in this pose are closed but thinly sampled; do not turn it much further than maxYaw. aux runs along the bar from the near end (0) to the far end (1)."
+    },
+    {
+      "name": "gamepad",
+      "files": {
+        "32k": "gamepad.32k.swm",
+        "131k": "gamepad.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/gamepad.mjs. A generic controller of its own design: no logo, no lettering, no symbols, no touch pad, no light bar.",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1.4,
+        "maxYaw": 0.5,
+        "maxPitch": 0.3,
+        "spin": 0,
+        "pulse": 0.22
+      },
+      "baked": {
+        "pitch": 0.384
+      },
+      "notes": "face towards the viewer, stored tipped 22° (0.384 rad) towards the viewer around the x axis, so the shoulder buttons and triggers show along the top edge; rotate by −0.384 about x first if you want it upright. Closed all round, but the back is thinly sampled. aux runs from the middle of the face (0) out to the tips of the grips (1)."
+    },
+    {
+      "name": "desk",
+      "files": {
+        "32k": "desk.32k.swm",
+        "131k": "desk.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/desk.mjs. A monitor, a keyboard and a mouse of their own design: no logo, no lettering, no text on the screen, no existing game.",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1.5,
+        "maxYaw": 0.45,
+        "maxPitch": 0.22,
+        "spin": 0,
+        "pulse": 0.2
+      },
+      "baked": {
+        "yaw": -0.4189,
+        "pitch": 0.5236
+      },
+      "notes": "a monitor on its stand, a keyboard in front of it and a mouse to the right of the keyboard, on a faint field of grains for the desk. Stored turned 24° about y (the right side comes forward) and then tipped 30° towards the viewer about x, so it is seen from the front right and from above; undo the pitch (−0.5236 about x) and then the yaw (+0.4189 about y) if you want it upright. The back of the monitor is closed but thinly sampled. aux runs from the middle of the screen (0) outwards over the stand and the keyboard to the mouse and the near edge of the desk (1)."
+    },
+    {
+      "name": "chart",
+      "files": {
+        "32k": "chart.32k.swm",
+        "131k": "chart.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/chart.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 0.8,
+        "maxYaw": 0.42,
+        "maxPitch": 0.15,
+        "spin": 0,
+        "pulse": 0.7
+      },
+      "baked": {
+        "yaw": 0.1745,
+        "pitch": 0.1047
+      },
+      "notes": "a made-up price series (seeded walk, no real company), no numbers or letters. Three layers: grid and axes at the back, candles as boxes (each with a dim volume bar on the time axis), the moving average as a line in front. Stored turned 10° about y (the right end recedes) and tipped 6° towards the viewer; it is a shallow figure, so the candles close up into a band beyond about 35° of total turn. aux runs along the time axis from the first candle (0) to the last (1)."
+    },
+    {
+      "name": "net",
+      "files": {
+        "32k": "net.32k.swm",
+        "131k": "net.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/net.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "sand",
+        "pointSize": 1,
+        "maxYaw": 0.8,
+        "maxPitch": 0.4,
+        "spin": 0,
+        "pulse": 1
+      },
+      "notes": "input layer on the left (−x), output on the right. aux = (layer + position along the link) / 4: 0 at the input nodes, 1 at the output nodes, so a pulse along rising aux runs through the net from left to right."
+    },
+    {
+      "name": "window",
+      "files": {
+        "32k": "window.32k.swm",
+        "131k": "window.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, drawn in figures/figs/window.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1,
+        "maxYaw": 0.5,
+        "maxPitch": 0.3,
+        "pulse": 0.3
+      },
+      "aspect": 1.5385,
+      "notes": "a browser window in the xy plane, 2 units wide, relief 0.16 deep; the button stands highest. No back. aux runs from top to bottom, the way a page loads."
+    },
+    {
+      "name": "stack",
+      "files": {
+        "32k": "stack.32k.swm",
+        "131k": "stack.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/stack.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 2.2,
+        "maxYaw": 0.6,
+        "maxPitch": 0.25,
+        "spin": 0,
+        "pulse": 0.6
+      },
+      "baked": {
+        "pitch": 0.384
+      },
+      "notes": "stored tipped 22° (0.384 rad) towards the viewer around the x axis, so the front view shows the tops as ellipses; rotate by −0.384 about x first if you want to spin it upright. aux rises from the bottom disc to the top one."
+    },
+    {
+      "name": "rack",
+      "files": {
+        "32k": "rack.32k.swm",
+        "131k": "rack.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/rack.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1.95,
+        "maxYaw": 0.9,
+        "maxPitch": 0.3,
+        "spin": 0,
+        "pulse": 0.7
+      },
+      "notes": "a full cabinet (closed at the back), front towards the viewer. The status lights are small clusters of bright points. aux rises unit by unit from the floor to the top, and inside a unit from left to right."
+    },
+    {
+      "name": "eye",
+      "files": {
+        "32k": "eye.32k.swm",
+        "131k": "eye.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/eye.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1,
+        "maxYaw": 0.45,
+        "maxPitch": 0.3,
+        "pulse": 0.8
+      },
+      "notes": "a relief without a back. aux is radial: 0 in the middle of the pupil, 0.6 at the rim of the iris, then on to 1 across the lids, so a pulse opens outwards from the pupil."
+    },
+    {
+      "name": "shot-corelation",
+      "files": {
+        "32k": "shot-corelation.32k.swm",
+        "131k": "shot-corelation.131k.swm"
+      },
+      "kind": "image",
+      "order": "morton",
+      "source": "corelation-d-0.jpg, desktop screenshot of the CoRelation project (Ben's own work)",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1,
+        "maxYaw": 0.4,
+        "maxPitch": 0.25,
+        "pulse": 0.3
+      },
+      "notes": "flat picture in the xy plane, 2 units wide, relief 0.2 deep towards the viewer. No back. aux sweeps from left to right.",
+      "aspect": 1.6
+    },
+    {
+      "name": "shot-kati-schepis",
+      "files": {
+        "32k": "shot-kati-schepis.32k.swm",
+        "131k": "shot-kati-schepis.131k.swm"
+      },
+      "kind": "image",
+      "order": "morton",
+      "source": "fengshui-d-0.jpg, desktop screenshot of the Kati Schepis project (Ben's own work)",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1,
+        "maxYaw": 0.4,
+        "maxPitch": 0.25,
+        "pulse": 0.3
+      },
+      "notes": "flat picture in the xy plane, 2 units wide, relief 0.2 deep towards the viewer. No back. aux sweeps from left to right.",
+      "aspect": 1.6
+    },
+    {
+      "name": "shot-ronin",
+      "files": {
+        "32k": "shot-ronin.32k.swm",
+        "131k": "shot-ronin.131k.swm"
+      },
+      "kind": "image",
+      "order": "morton",
+      "source": "ronin-d-0.jpg, desktop screenshot of the Ronin project (Ben's own work)",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1,
+        "maxYaw": 0.4,
+        "maxPitch": 0.25,
+        "pulse": 0.3
+      },
+      "notes": "flat picture in the xy plane, 2 units wide, relief 0.2 deep towards the viewer. No back. aux sweeps from left to right.",
+      "aspect": 1.6
+    },
+    {
+      "name": "shot-lacuna",
+      "files": {
+        "32k": "shot-lacuna.32k.swm",
+        "131k": "shot-lacuna.131k.swm"
+      },
+      "kind": "image",
+      "order": "morton",
+      "source": "lacuna-d-0.jpg, desktop screenshot of the Lacuna project (Ben's own work)",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1,
+        "maxYaw": 0.4,
+        "maxPitch": 0.25,
+        "pulse": 0.3
+      },
+      "notes": "flat picture in the xy plane, 2 units wide, relief 0.2 deep towards the viewer. No back. aux sweeps from left to right.",
+      "aspect": 1.6
+    },
+    {
+      "name": "shot-daytona",
+      "files": {
+        "32k": "shot-daytona.32k.swm",
+        "131k": "shot-daytona.131k.swm"
+      },
+      "kind": "image",
+      "order": "morton",
+      "source": "daytona-d-0.jpg, desktop screenshot of the Daytona project (Ben's own work)",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "solid",
+        "pointSize": 1,
+        "maxYaw": 0.4,
+        "maxPitch": 0.25,
+        "pulse": 0.3
+      },
+      "notes": "flat picture in the xy plane, 2 units wide, relief 0.2 deep towards the viewer. No back. aux sweeps from left to right.",
+      "aspect": 1.6
+    },
+    {
+      "name": "galaxy",
+      "files": {
+        "32k": "galaxy.32k.swm",
+        "131k": "galaxy.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/galaxy.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "sand",
+        "pointSize": 1,
+        "orbit": 0,
+        "spin": 0.035,
+        "pulse": 0.35
+      },
+      "notes": "lies flat in the xz plane (y is its axis); tilt it in the engine. Radius 1. It turns as one rigid body (spin, no differential orbit, which would wind the arms up), so the anchors turn with it. anchors are six brighter knots evenly spaced along one arm, id 0 at the rim, id 5 near the core. aux = distance from the centre (0…1).",
+      "anchors": [
+        {
+          "id": 0,
+          "position": [
+            0.3793,
+            0,
+            0.8162
+          ]
+        },
+        {
+          "id": 1,
+          "position": [
+            0.6626,
+            0,
+            0.3599
+          ]
+        },
+        {
+          "id": 2,
+          "position": [
+            0.5846,
+            0,
+            -0.1672
+          ]
+        },
+        {
+          "id": 3,
+          "position": [
+            0.1374,
+            0,
+            -0.4411
+          ]
+        },
+        {
+          "id": 4,
+          "position": [
+            -0.2768,
+            0,
+            -0.1524
+          ]
+        },
+        {
+          "id": 5,
+          "position": [
+            0.0273,
+            0,
+            0.1678
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blackhole",
+      "files": {
+        "32k": "blackhole.32k.swm",
+        "131k": "blackhole.131k.swm"
+      },
+      "kind": "procedural",
+      "order": "morton",
+      "source": "procedural, built in figures/figs/blackhole.mjs",
+      "license": "Ben Brändle",
+      "credit": null,
+      "look": {
+        "style": "sand",
+        "pointSize": 1,
+        "orbit": 0.8,
+        "orbitMinR": 0.36,
+        "orbitMaxY": 0.03,
+        "pulse": 0.5
+      },
+      "notes": "the disc lies in the xz plane (radius 0.37…1); look at it nearly edge-on, tilted 8° to 15°. The photon ring (radius 0.25) and the lensed arcs stand in the xy plane and face +z: they are the picture of the far side and must not take part in the orbit. They are exactly the points with |y| > 0.03 or a distance from the y axis below 0.36, which is what look.orbitMinR and look.orbitMaxY say: only points with r >= orbitMinR and |y| <= orbitMaxY turn. aux = distance from the centre (0…1)."
+    },
+    {
+      "name": "earth",
+      "files": {
+        "32k": "earth.32k.swm",
+        "131k": "earth.131k.swm"
+      },
+      "kind": "image",
+      "order": "morton",
+      "source": "Earth day map by Solar System Scope (solarsystemscope.com/textures), wrapped on a sphere",
+      "license": "CC BY 4.0",
+      "credit": "Erdtextur: Solar System Scope, CC BY 4.0",
+      "look": {
+        "style": "solid",
+        "pointSize": 1.8,
+        "maxYaw": 0.35,
+        "maxPitch": 0.3,
+        "spin": 0,
+        "pulse": 0.4
+      },
+      "notes": "a full sphere, Zurich (47.37° N, 8.54° E) at +z, so the north pole leans towards the viewer: axis gives its direction. The atmosphere is a thin band of points around the outline as seen from +z; it stays a clean rim up to about maxYaw. These points carry aux = 255 (the ground stops at 249): an engine that leaves them unturned keeps the rim at any rotation. Ground aux = angular distance from Zurich (0 there, rising to the far side).",
+      "axis": [
+        0,
+        0.6773,
+        0.7357
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+---
+// Site link with per-letter hover animation (see lib/flock.ts).
+import { flock } from '../lib/flock';
+interface Props { href: string; label: string; class?: string; big?: boolean; external?: boolean; [key: string]: unknown }
+const { href, label, class: cls = '', big = false, external = false, ...rest } = Astro.props;
+---
+<a class:list={['lk', big && 'lk--big', cls]} href={href} aria-label={(rest['aria-label'] as string | undefined) ?? label} {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})} {...rest}><span class="lk__t" set:html={flock(label)} />{external && <span class="lk__x" aria-hidden="true">↗</span>}</a>

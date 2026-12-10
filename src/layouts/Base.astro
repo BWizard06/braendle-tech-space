@@ -1,0 +1,208 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { anchors, site, ui, t, paths, type Lang } from '../data/site';
+import { chapters, story } from '../data/story';
+import Lk from '../components/Lk.astro';
+import { flock } from '../lib/flock';
+import '../styles/tokens.css';
+import '../styles/engine.css';
+import '../styles/site.css';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  image?: string;
+  /** Path of this page in the other language. */
+  alternate: string;
+  current?: 'overview';
+  noindex?: boolean;
+}
+const { lang, title, description = t(site.description, lang), image = '/og.png', alternate, current, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${t(site.role, lang)}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const altHref = new URL(alternate, Astro.site ?? site.url).href;
+const ogImage = new URL(image, Astro.site ?? site.url).href;
+const other: Lang = lang === 'de' ? 'en' : 'de';
+const h = paths.home(lang);
+const isHome = Astro.url.pathname === h;
+const anchor = (id: keyof typeof anchors) => (isHome ? `#${anchors[id]}` : `${h}#${anchors[id]}`);
+// CSS-only placeholder stars shown before the swarm loads. Seeded, so every build is identical.
+let seedState = 7;
+const rnd = () => { seedState = (seedState * 1664525 + 1013904223) >>> 0; return seedState / 4294967296; };
+const seeds = Array.from({ length: 46 }, (_, k) => ({
+  x: (rnd() * 100).toFixed(2), y: (rnd() * 100).toFixed(2), s: (1 + rnd() * 1.6).toFixed(1),
+  d: (0.15 + k * 0.14 + rnd() * 0.1).toFixed(2), o: (0.35 + rnd() * 0.55).toFixed(2),
+}));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: t(site.role, lang),
+  url: site.url,
+  image: new URL('/img/ben.webp', site.url).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Herrliberg', addressRegion: 'ZH', addressCountry: 'CH' },
+  knowsLanguage: ['de', 'en', 'fr'],
+  sameAs: site.socials.map((s) => s.href),
+};
+---
+<!doctype html>
+<html lang={lang} transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={other} href={altHref} />
+    <link rel="alternate" hreflang="x-default" href={lang === 'de' ? canonical : altHref} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#05060c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_CH' : 'en_GB'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href="/fonts/switzer-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/zodiak-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        // First arrival on the home page of a wide screen: the swarm writes the name before the
+        // text appears (companion.ts adds `intro-name`). The timeout is a fallback in case the
+        // swarm loads late or not at all.
+        var c = document.documentElement.classList, p = location.pathname;
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var first = !location.hash && (p === '/' || p === '/en/') && !/[?&]still=/.test(location.search);
+        // Skip the intro on reload once the visitor has entered.
+        if (nav && nav.type === 'reload') { try { if (sessionStorage.getItem('entered')) first = false; } catch (e) {} }
+        // Start screen: once per tab session, on the home page. Automated browsers skip it
+        // unless the URL contains ?gate.
+        var gate = first;
+        try { if (sessionStorage.getItem('entered')) gate = false; } catch (e) {}
+        if (navigator.webdriver && !/[?&]gate/.test(location.search)) gate = false;
+        if (gate) c.add('at-gate');
+        if (first && innerWidth >= 900 && !(navigator.connection && navigator.connection.saveData)) {
+          c.add('intro-grain');
+          if (!gate) setTimeout(function () { c.add('intro-name'); }, 3800);
+        }
+        // Handled inline rather than in a module, so a late or failed module load cannot leave
+        // the visitor stuck on the start screen.
+        var snd = function () { var b = document.querySelector('[data-gate-sound]'); return !!b && b.getAttribute('aria-pressed') === 'true'; };
+        var enter = function () {
+          if (!c.contains('at-gate')) return;
+          c.remove('at-gate'); c.add('gate-leave');
+          try { sessionStorage.setItem('entered', '1'); } catch (e) {}
+          document.querySelectorAll('[data-gated]').forEach(function (el) { el.inert = false; });
+          window.__entered = { sound: snd() };
+          document.dispatchEvent(new CustomEvent('site:enter', { detail: window.__entered }));
+          if (c.contains('intro-grain')) setTimeout(function () { c.add('intro-name'); }, 3800);
+          setTimeout(function () { c.remove('gate-leave'); }, 1200);
+        };
+        if (gate) {
+          document.addEventListener('click', function (e) {
+            var t = e.target;
+            var s = t.closest && t.closest('[data-gate-sound]');
+            if (s) {
+              var on = s.getAttribute('aria-pressed') !== 'true';
+              s.setAttribute('aria-pressed', String(on));
+              s.querySelector('[data-gate-sound-text]').textContent = on ? s.dataset.on : s.dataset.off;
+            } else if (t.closest && t.closest('[data-enter]')) enter();
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && c.contains('at-gate') && !(e.target.closest && e.target.closest('[data-gate-sound]'))) { e.preventDefault(); enter(); }
+          });
+          document.addEventListener('DOMContentLoaded', function () {
+            if (!c.contains('at-gate')) return;
+            document.querySelectorAll('[data-gated]').forEach(function (el) { el.inert = true; });
+            // Remember a previous "sound off" choice.
+            var s = document.querySelector('[data-gate-sound]'), off = false;
+            try { off = localStorage.getItem('begleiter-ton') === 'off'; } catch (e) {}
+            if (s && off) { s.setAttribute('aria-pressed', 'false'); s.querySelector('[data-gate-sound-text]').textContent = s.dataset.off; }
+            var b = document.querySelector('[data-enter]');
+            if (b) b.focus({ preventScroll: true });
+          });
+        }
+      }
+      // Greeting by the visitor's local time.
+      document.addEventListener('DOMContentLoaded', function () {
+        var g = document.querySelector('[data-greet]'), h = new Date().getHours();
+        var t = g && (h >= 5 && h < 11 ? g.dataset.morning : h >= 18 || h < 5 ? g.dataset.evening : '');
+        if (t) g.textContent = t;
+      });
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-gated>{t(ui.skip, lang)}</a>
+    <div class="seed" transition:persist="seed" aria-hidden="true">{seeds.map((s) => <i style={`--x:${s.x}%;--y:${s.y}%;--s:${s.s}px;--d:${s.d}s;--o:${s.o}`}></i>)}</div>
+    <div id="gl" transition:persist="gl" aria-hidden="true"></div>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true"></div>
+    {/* Start screen, shown when the inline script sets `at-gate` on <html>. */}
+    <div class="gate" role="dialog" aria-modal="true" aria-label={t(ui.gate.start, lang)}>
+      <p class="gate__mark" aria-hidden="true">braendle<span>.</span>tech</p>
+      <button class="gate__go" type="button" data-enter>
+        <span class="gate__ring" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="gate__t voice">{t(ui.gate.start, lang)}</span>
+      </button>
+      <p class="gate__hint" aria-hidden="true">{t(ui.gate.hint, lang)}</p>
+      <div class="gate__sound">
+        <button class="snd" type="button" data-gate-sound aria-pressed="true" data-on={t(ui.gate.soundOn, lang)} data-off={t(ui.gate.soundOff, lang)}>
+          <span class="snd__i" aria-hidden="true"><i></i><i></i><i></i></span><span class="snd__t" data-gate-sound-text>{t(ui.gate.soundOn, lang)}</span>
+        </button>
+        <p class="gate__note">{t(ui.gate.note, lang)}</p>
+      </div>
+    </div>
+    {/* Custom pointer trail (src/motion/pointerflock.ts); fine pointers with motion only. */}
+    <div class="pflock" transition:persist="pflock" aria-hidden="true" data-pflock><b data-cursor></b>{[0, 1, 2, 3, 4, 5, 6, 7, 8].map(() => <i></i>)}</div>
+    <header class="frame" data-gated>
+      <Lk class="frame__home" href={h} label="braendle.tech" />
+      {/* Chapter navigation. The grains in .rail__flock follow the scroll to the current chapter. */}
+      <nav class="rail" aria-label={lang === 'de' ? 'Kapitel' : 'Chapters'} data-rail>
+        <ol class="rail__list">
+          {chapters.map((c, i) => (
+            <li class="rail__stop">
+              <a class="rail__a" href={anchor(c.id)} data-nav={i} aria-label={t(c.nav, lang)}>
+                <span class="rail__n" set:html={flock(t(c.nav, lang))} />
+                <span class="rail__dot" aria-hidden="true"></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <span class="rail__track" aria-hidden="true"><span class="rail__lit" data-rail-lit></span></span>
+        <span class="rail__flock" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((k) => <i data-rail-grain={k}></i>)}</span>
+      </nav>
+      <ul class="frame__utils" aria-label={lang === 'de' ? 'Weitere Seiten' : 'More'}>
+        <li><Lk href={paths.overview(lang)} label={t(ui.overview, lang)} aria-current={current === 'overview' ? 'page' : undefined} /></li>
+        <li><Lk href={alternate} label={t(ui.otherLangShort, lang)} lang={other} hreflang={other} aria-label={`${t(ui.otherLangShort, lang)}, ${t(ui.otherLang, lang)}`} /></li>
+      </ul>
+      <button class="snd" type="button" data-sound aria-pressed="false" title={t(story.sound.label, lang)} data-on={t(story.sound.on, lang)} data-off={t(story.sound.off, lang)}>
+        <span class="snd__i" aria-hidden="true"><i></i><i></i><i></i></span><span class="snd__t" data-sound-text>{t(story.sound.off, lang)}</span>
+      </button>
+    </header>
+    <main id="main" tabindex="-1" data-gated>
+      <slot />
+    </main>
+    <slot name="footer" />
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      start(setupMotion);
+    </script>
+  </body>
+</html>

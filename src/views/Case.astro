@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Lk from '../components/Lk.astro';
+import Foot from '../components/Foot.astro';
+import { paths, projects, t, ui, type Lang, type Project } from '../data/site';
+import { story } from '../data/story';
+import { workImage } from '../data/images';
+import Sharp from '../components/Sharp.astro';
+import { flock } from '../lib/flock';
+import { dim, still } from '../data/stills';
+
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const i = projects.indexOf(p);
+const next = projects[(i + 1) % projects.length]!;
+const other: Lang = lang === 'de' ? 'en' : 'de';
+const d = ui.dossier;
+const figure = story.projekte.items.find((x) => x.slug === p.slug)?.figure ?? 'eye';
+const nextFigure = story.projekte.items.find((x) => x.slug === next.slug)?.figure ?? 'eye';
+// Meta description: cut to the first sentence when longer than 160 characters.
+const full = `${p.title}: ${t(p.summary, lang)}`;
+const meta = full.length <= 160 ? full : full.slice(0, full.indexOf('. ') + 1 || 160);
+---
+<Base lang={lang} title={p.title} description={meta} alternate={paths.project(other, p.slug)}>
+  <article class="case" data-figure-page={figure}>
+    <header class="case__hero" data-stage>
+      <div class="case__text">
+        <p class="case__kind" data-in style="--i:0">{t(p.kind, lang)}</p>
+        <h1 class="case__title" data-in style="--i:1">{p.title}</h1>
+        <p class:list={['case__summary', t(p.summary, lang).length > 120 && 'is-long']} data-in style="--i:3">{t(p.summary, lang)}</p>
+        <dl class="case__facts" data-in style="--i:5">
+          <div><dt>Status</dt><dd>{t(p.status, lang)}</dd></div>
+          <div><dt>{lang === 'de' ? 'Jahr' : 'Year'}</dt><dd class="num">{p.year}</dd></div>
+          {p.url && <div><dt>Live</dt><dd><Lk external href={p.url} label={p.host!} /></dd></div>}
+          {p.code && <div><dt>{t(ui.code, lang)}</dt><dd><Lk external href={p.code} label={lang === 'en' ? 'On GitHub' : 'Auf GitHub'} /></dd></div>}
+          {!p.url && <div><dt>Live</dt><dd>{t(p.here ? ui.here : ui.soon, lang)}</dd></div>}
+        </dl>
+      </div>
+      <div class="case__fig" data-slot data-figures={figure}>
+        <Sharp figures={[figure]} />
+        <img class="still" src={still(figure)} alt="" {...dim(figure)} decoding="async" />
+      </div>
+    </header>
+
+    <div class="dossier">
+      <section class="dossier__text" aria-labelledby="d-start">
+        <div class="dossier__block">
+          <h2 id="d-start" data-split="lines">{t(d.start, lang)}</h2>
+          <p>{t(p.start, lang)}</p>
+        </div>
+        <div class="dossier__block">
+          <h2 data-split="lines">{t(d.approach, lang)}</h2>
+          <p>{t(p.approach, lang)}</p>
+        </div>
+      </section>
+
+      {p.media.length > 0 && (
+        <section class="dossier__images" aria-labelledby="d-images">
+          <h2 id="d-images" class="sr-only">{t(d.images, lang)}</h2>
+          {p.media.map((m) => {
+            const poster = m.poster ? workImage(m.poster) : undefined;
+            const img = m.kind !== 'film' ? workImage(m.src) : undefined;
+            return (
+              <figure class:list={['plate', `plate--${m.kind}`]} data-reveal="clip">
+                {m.kind === 'film' ? (
+                  <video data-film src={`/media/${m.src}.mp4`} poster={poster?.src} muted loop playsinline preload="none" aria-label={t(m.alt, lang)} width="1600" height="1000"></video>
+                ) : img && (
+                  <Image src={img} alt={t(m.alt, lang)} widths={m.kind === 'phone' ? [360, 600] : [760, 1200, 1800]} sizes={m.kind === 'phone' ? '(min-width: 900px) 24vw, 70vw' : '94vw'} loading="lazy" />
+                )}
+                <figcaption>{t(m.caption, lang)}</figcaption>
+              </figure>
+            );
+          })}
+        </section>
+      )}
+
+      <section class="dossier__built" aria-labelledby="d-built">
+        <h2 id="d-built" data-split="lines">{t(d.built, lang)}</h2>
+        <ol class="steps">
+          {p.steps.map((s, k) => (
+            <li class="step" data-reveal="up" data-delay={String(k * 0.06)}>
+              <h3 class="step__name">{t(s.name, lang)}</h3>
+              <p class="step__note">{t(s.note, lang)}</p>
+              {s.tools.length > 0 && <ul class="step__tools">{s.tools.map((x) => <li>{x}</li>)}</ul>}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="dossier__text dossier__result" aria-labelledby="d-result">
+        <div class="dossier__block">
+          <h2 id="d-result" data-split="lines">{t(d.result, lang)}</h2>
+          <p>{t(p.result, lang)}</p>
+        </div>
+      </section>
+
+      <nav class="next" aria-label={t(d.next, lang)}>
+        <div class="next__text">
+        <p class="next__label">{t(d.next, lang)}</p>
+        <a class="next__link" href={paths.project(lang, next.slug)} aria-label={`${next.title} ${t(next.kind, lang)}`}>
+          <span class="next__title" set:html={flock(next.title)} />{' '}
+          <span class="next__kind">{t(next.kind, lang)}</span>
+        </a>
+        <p class="next__all"><Lk href={paths.projects(lang)} label={t(d.back, lang)} /></p>
+        </div>
+        <div class="next__fig" data-slot data-figures={nextFigure}>
+          <Sharp figures={[nextFigure]} />
+          <img class="still" src={still(nextFigure)} alt="" {...dim(nextFigure)} loading="lazy" decoding="async" />
+        </div>
+      </nav>
+    </div>
+  </article>
+  <Foot slot="footer" lang={lang} />
+</Base>

@@ -1,0 +1,20 @@
+---
+import Lk from './Lk.astro';
+import { home, paths, site, t, ui, type Lang } from '../data/site';
+import { story } from '../data/story';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<footer class="foot" data-gated>
+  <div class="foot__who">
+    <p class="foot__mark">braendle<span>.</span>tech</p>
+    <p class="foot__role">{site.name}, {t(site.role, lang)}</p>
+  </div>
+  <ul class="foot__links" aria-label={t(home.footer.links, lang)}>
+    <li><Lk external href={site.linkedin} label="LinkedIn" /></li>
+    <li><Lk external href={site.github} label="GitHub" /></li>
+    <li><Lk href={t(site.cv, lang)} label={t(story.kopf.cv, lang)} /></li>
+    <li><Lk href={paths.overview(lang)} label={t(ui.overview, lang)} /></li>
+  </ul>
+  <p class="foot__end"><span class="num">© 2026 {site.name}</span><Lk href="#top" label={t(home.footer.top, lang)} /></p>
+</footer>

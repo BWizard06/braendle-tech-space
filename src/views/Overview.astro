@@ -1,0 +1,79 @@
+---
+// Single-page summary of the whole site.
+import Base from '../layouts/Base.astro';
+import Lk from '../components/Lk.astro';
+import Foot from '../components/Foot.astro';
+import { overview, paths, projects, site, t, toolItem, tools, type Lang } from '../data/site';
+import { story } from '../data/story';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'de' ? 'en' : 'de';
+const s = story;
+---
+<Base lang={lang} title={t(overview.title, lang)} description={t(overview.meta, lang)} alternate={paths.overview(other)} current="overview">
+  <div class="ov" data-figure-page="sky">
+    <header class="ov__head">
+      <h1 class="ov__title" data-in style="--i:0">{t(overview.title, lang)}</h1>
+      <p class="ov__lead" data-in style="--i:2">{t(overview.lead, lang)}</p>
+    </header>
+
+    <section class="ov__sec" aria-labelledby="ov-who">
+      <h2 id="ov-who" class="ov__h">{t(overview.who, lang)}</h2>
+      <div class="ov__body">
+        <p class="ov__big">{site.name}, {t(site.role, lang)}. {t(site.lead, lang)}</p>
+        {s.kopf.beats.map((b) => <p>{t(b, lang)}</p>)}
+        <dl class="ov__facts">{s.kopf.facts.map((f) => <div><dt>{t(f.label, lang)}</dt><dd>{t(f.value, lang)}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section class="ov__sec" aria-labelledby="ov-projects">
+      <h2 id="ov-projects" class="ov__h">{t(overview.projects, lang)}</h2>
+      <ol class="ov__projects">
+        {projects.map((p) => (
+          <li>
+            <a class="ov__project" href={paths.project(lang, p.slug)}>
+              <span class="ov__pname">{p.title}</span>
+              <span class="ov__pkind">{t(p.kind, lang)}, {t(p.status, lang)}</span>
+              <span class="ov__psum">{t(p.summary, lang)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="ov__sec" aria-labelledby="ov-tools">
+      <h2 id="ov-tools" class="ov__h">{t(overview.tools, lang)}</h2>
+      <div class="ov__body">
+        <p class="ov__big">{t(s.werkzeug.claim, lang)}</p>
+        <dl class="ov__tools">{tools.map((g) => <div><dt>{t(g.name, lang)}</dt><dd>{g.items.map((x) => toolItem(x, lang)).join(', ')}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section class="ov__sec" aria-labelledby="ov-drive">
+      <h2 id="ov-drive" class="ov__h">{t(overview.drive, lang)}</h2>
+      <div class="ov__body">
+        <p>{s.antrieb.items.map((x) => t(x.name, lang)).join(', ')}.</p>
+      </div>
+    </section>
+
+    <section class="ov__sec" aria-labelledby="ov-path">
+      <h2 id="ov-path" class="ov__h">{t(overview.path, lang)}</h2>
+      <ol class="ov__path">{s.weg.stages.map((st) => <li><span class="num">{st.when}</span><span>{t(st.what, lang)}</span></li>)}</ol>
+    </section>
+
+    <section class="ov__sec" aria-labelledby="ov-contact">
+      <h2 id="ov-contact" class="ov__h">{t(overview.contact, lang)}</h2>
+      <div class="ov__body">
+        <p class="ov__big">{t(s.kontakt.title, lang)}</p>
+        <p class="ov__links">
+          <Lk big href={paths.contact(lang)} label={lang === 'de' ? 'Zum Formular' : 'To the form'} />
+          <Lk external href={site.linkedin} label="LinkedIn" />
+          <Lk external href={site.github} label="GitHub" />
+          <Lk href={t(site.cv, lang)} label={t(s.kopf.cv, lang)} />
+        </p>
+      </div>
+    </section>
+  </div>
+  <Foot slot="footer" lang={lang} />
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Lk from '../components/Lk.astro';
+import Foot from '../components/Foot.astro';
+import { notFound, paths, t, type Lang } from '../data/site';
+import { dim, still } from '../data/stills';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} title="404" description={t(notFound.lead, lang)} alternate={lang === 'de' ? '/en/' : '/'} noindex>
+  <section class="lost" data-figure-page="blackhole" data-stage>
+    <div class="lost__text">
+      <p class="lost__no num" data-in style="--i:0">404</p>
+      <h1 class="lost__title" data-in style="--i:1">{t(notFound.title, lang)}</h1>
+      <p class="lost__lead" data-in style="--i:3">{t(notFound.lead, lang)}</p>
+      <p class="lost__links" data-in style="--i:5">
+        <Lk big href={paths.home(lang)} label={t(notFound.back, lang)} />
+        <Lk big href={paths.projects(lang)} label={t(notFound.projects, lang)} />
+      </p>
+    </div>
+    <div class="lost__fig" data-slot data-figures="blackhole">
+      <img class="still" src={still('blackhole')} alt="" {...dim('blackhole')} decoding="async" />
+    </div>
+  </section>
+  <Foot slot="footer" lang={lang} />
+</Base>

@@ -1,0 +1,62 @@
+/* Design tokens: colours, type, spacing, layers. */
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zodiak';
+  src: url('/fonts/zodiak-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --night: #05060c;
+  --night-2: #0c0e18;
+  --ink: #f3eee6;
+  --muted: #a9a399;
+  --ember: #ffab6b;
+
+  --c-bg: var(--night);
+  --c-fg: var(--ink);
+  --c-muted: var(--muted);
+  --c-line: rgb(243 238 230 / 0.14);
+  --c-accent: var(--ember);
+
+  /* Zodiak italic for the personal voice, Switzer for facts and UI. */
+  --f-voice: 'Zodiak', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --f-display: 'Switzer', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --f-body: 'Switzer', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --t-mega: clamp(3.9rem, 0.5rem + 12.2vw, 13rem);
+  --t-xl: clamp(2.6rem, 1.5rem + 4.1vw, 5.4rem);
+  --t-l: clamp(1.6rem, 1.15rem + 1.6vw, 2.6rem);
+  --t-m: clamp(1.14rem, 1.02rem + 0.46vw, 1.45rem);
+  --t-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.8125rem;
+
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1.125rem, 0.6rem + 1.9vw, 2.75rem);
+  /* Height reserved for the fixed header. */
+  --frame: calc(var(--gutter) * 1.2 + 2.2rem);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.87, 0, 0.13, 1);
+
+  --z-gl: 0;
+  --z-content: 1;
+  --z-header: 50;
+  --z-curtain: 90;
+}
