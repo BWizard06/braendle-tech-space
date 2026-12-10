@@ -21,3 +21,6 @@ npm-debug.log*
 
 # screenshots of local checks
 .shots/
+
+# editor settings
+.vscode/
