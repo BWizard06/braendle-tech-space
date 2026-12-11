@@ -519,7 +519,7 @@ export function setupMotion() {
         companion.swallow(0.45, 1.2);
         let ok = false;
         try {
-          const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+          const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
           // Only the endpoint's own answer counts: a 200 from anything else (a misrouted request,
           // a placeholder worker) must not read as sent.
           const data = res.headers.get('content-type')?.includes('json') ? await res.json().catch(() => null) : null;
