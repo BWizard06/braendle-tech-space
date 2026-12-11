@@ -103,7 +103,8 @@ const jsonLd = {
         }
         // Handled inline rather than in a module, so a late or failed module load cannot leave
         // the visitor stuck on the start screen.
-        var snd = function () { var b = document.querySelector('[data-gate-sound]'); return !!b && b.getAttribute('aria-pressed') === 'true'; };
+        // Sound starts on with the click, unless the visitor turned it off on an earlier visit.
+        var snd = function () { try { return localStorage.getItem('begleiter-ton') !== 'off'; } catch (e) { return true; } };
         var enter = function () {
           if (!c.contains('at-gate')) return;
           c.remove('at-gate'); c.add('gate-leave');
@@ -116,24 +117,14 @@ const jsonLd = {
         };
         if (gate) {
           document.addEventListener('click', function (e) {
-            var t = e.target;
-            var s = t.closest && t.closest('[data-gate-sound]');
-            if (s) {
-              var on = s.getAttribute('aria-pressed') !== 'true';
-              s.setAttribute('aria-pressed', String(on));
-              s.querySelector('[data-gate-sound-text]').textContent = on ? s.dataset.on : s.dataset.off;
-            } else if (t.closest && t.closest('[data-enter]')) enter();
+            if (e.target.closest && e.target.closest('[data-enter]')) enter();
           });
           document.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' && c.contains('at-gate') && !(e.target.closest && e.target.closest('[data-gate-sound]'))) { e.preventDefault(); enter(); }
+            if (e.key === 'Enter' && c.contains('at-gate')) { e.preventDefault(); enter(); }
           });
           document.addEventListener('DOMContentLoaded', function () {
             if (!c.contains('at-gate')) return;
             document.querySelectorAll('[data-gated]').forEach(function (el) { el.inert = true; });
-            // Remember a previous "sound off" choice.
-            var s = document.querySelector('[data-gate-sound]'), off = false;
-            try { off = localStorage.getItem('begleiter-ton') === 'off'; } catch (e) {}
-            if (s && off) { s.setAttribute('aria-pressed', 'false'); s.querySelector('[data-gate-sound-text]').textContent = s.dataset.off; }
             var b = document.querySelector('[data-enter]');
             if (b) b.focus({ preventScroll: true });
           });
@@ -160,13 +151,6 @@ const jsonLd = {
         <span class="gate__ring" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="gate__t voice">{t(ui.gate.start, lang)}</span>
       </button>
-      <p class="gate__hint" aria-hidden="true">{t(ui.gate.hint, lang)}</p>
-      <div class="gate__sound">
-        <button class="snd" type="button" data-gate-sound aria-pressed="true" data-on={t(ui.gate.soundOn, lang)} data-off={t(ui.gate.soundOff, lang)}>
-          <span class="snd__i" aria-hidden="true"><i></i><i></i><i></i></span><span class="snd__t" data-gate-sound-text>{t(ui.gate.soundOn, lang)}</span>
-        </button>
-        <p class="gate__note">{t(ui.gate.note, lang)}</p>
-      </div>
     </div>
     {/* Custom pointer trail (src/motion/pointerflock.ts); fine pointers with motion only. */}
     <div class="pflock" transition:persist="pflock" aria-hidden="true" data-pflock><b data-cursor></b>{[0, 1, 2, 3, 4, 5, 6, 7, 8].map(() => <i></i>)}</div>

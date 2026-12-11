@@ -42,10 +42,6 @@ export const ui = {
   /** Start screen on the first visit. */
   gate: {
     start: { de: 'Starten', en: 'Start' },
-    hint: { de: 'Enter drücken oder klicken', en: 'Press Enter or click' },
-    soundOn: { de: 'Mit Ton', en: 'With sound' },
-    soundOff: { de: 'Ohne Ton', en: 'Without sound' },
-    note: { de: 'Mit Ton ist es schöner.', en: 'It is better with sound.' },
   },
   skip: { de: 'Zum Inhalt', en: 'Skip to content' },
   overview: { de: 'Kurzfassung', en: 'Summary' },

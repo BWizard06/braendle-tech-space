@@ -207,6 +207,8 @@ html.no-gl .hi, html:not(.js) .hi { display: none; }
 /* ---------- 1 Kopf ---------- */
 .beats { list-style: none; padding: 0; margin-top: calc(var(--u) * 2.6); display: grid; gap: 0.85em; }
 .beat { position: relative; font-size: clamp(1.1rem, 0.98rem + 0.42vw, 1.36rem); line-height: 1.32; letter-spacing: -0.008em; cursor: default; }
+.facts { margin-top: calc(var(--u) * 3); display: grid; grid-template-columns: repeat(2, max-content); gap: 0.9em calc(var(--gutter) * 1.4); font-size: var(--t-s); }
+.facts dt { color: var(--muted); font-size: var(--t-xs); margin-bottom: 0.15em; }
 .kopf__links { margin-top: calc(var(--u) * 1.8); display: flex; flex-wrap: wrap; gap: 0.2em 1.8em; font-size: var(--t-body); font-weight: 600; }
 
 /* ---------- tabs and panels (interests, tool groups) ---------- */
@@ -634,8 +636,8 @@ body:has([data-home]) .foot { border-top: 0; background: linear-gradient(180deg,
 /* Shown while <html> has `at-gate` (set by the inline script in Base.astro). */
 .gate { display: none; }
 html.at-gate .gate, html.gate-leave .gate {
-  position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center;
-  padding: calc(var(--gutter) * 0.6) var(--gutter) calc(var(--gutter) * 1.4); text-align: center;
+  position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center;
+  padding: calc(var(--gutter) * 0.6) var(--gutter) calc(var(--gutter) * 0.6 + 1.5em); text-align: center;
 }
 html.at-gate { overflow: hidden; }
 html.at-gate body > [data-gated] { visibility: hidden; }
@@ -661,10 +663,6 @@ html.gate-leave .gate { pointer-events: none; animation: gate-out 0.9s var(--eas
 .gate__go:hover .gate__t, .gate__go:focus-visible .gate__t { scale: 1.06; color: var(--ember); }
 .gate__go:active .gate__ring { scale: 0.97; }
 .gate__go:focus-visible { outline: none; }
-.gate__hint { position: absolute; left: 0; right: 0; top: calc(50% + clamp(5.5rem, 13vmin, 7.5rem) + 1.6rem); font-size: var(--t-xs); color: var(--muted); animation-delay: 0.5s; }
-@media (hover: none) { .gate__hint { display: none; } }
-.gate__sound { display: grid; justify-items: center; gap: 0.7em; animation-delay: 0.6s; }
-.gate__note { font-size: var(--t-xs); color: var(--muted); }
 
 /* ---------- custom pointer (src/motion/pointerflock.ts) ---------- */
 .pflock { position: fixed; inset: 0; z-index: 1001; pointer-events: none; display: none; }
